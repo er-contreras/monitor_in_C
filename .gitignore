@@ -1,0 +1,10 @@
+build/
+*.o
+*.d
+*.so
+*.a
+*.gcda
+*.gcno
+compile_commands.json
+.cache/
+outpost
