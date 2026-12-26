@@ -54,26 +54,6 @@ make install      # installs to $(PREFIX)/bin/outpost
 Press `Ctrl-C` to exit; the cursor and screen state are restored cleanly
 (`SIGTERM` is handled the same way).
 
-## Project layout
-
-```
-monitor_in_c/
-├── Makefile
-├── include/
-│   ├── ansi.h        terminal escape-code wrappers
-│   ├── monitor.h     /proc parsers (FILE*-based, unit-testable)
-│   ├── station.h     high-level snapshot collection
-│   └── ui.h          rendering layer
-├── src/
-│   ├── ansi.c
-│   ├── monitor.c     CPU / memory / loadavg / uptime / TCP parsers
-│   ├── station.c     assembles a full system snapshot
-│   ├── ui.c          boxes, meters, colors
-│   └── main.c        option parsing, signals, main loop
-└── tests/
-    └── test_monitor.c   hermetic unit tests (fmemopen fixtures)
-```
-
 ### Design notes
 
 - **Layering:** `monitor` only parses text streams, `station` owns the
